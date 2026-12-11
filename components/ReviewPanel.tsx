@@ -73,8 +73,9 @@ export function ReviewPanel(props: Props) {
   const review = useMemo(
     () => reviewInvoice(invoice, {
       ledger: props.ledger, fileHash: props.fileHash, today: props.today, editedFields: [...edited],
+      sourceKind: props.isPdf ? 'pdf' : 'image',
     }),
-    [invoice, edited, props.ledger, props.fileHash, props.today],
+    [invoice, edited, props.ledger, props.fileHash, props.today, props.isPdf],
   );
 
   function update<K extends keyof Invoice>(key: K, value: Invoice[K], editedKey: string = key) {

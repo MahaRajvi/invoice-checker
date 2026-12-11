@@ -7,6 +7,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { coerceInvoice } from '../lib/coerce';
 import { extractInvoice, sniffMimeType } from '../lib/extract';
 import { toCents, vendorKey } from '../lib/normalize';
 import type { Invoice, LedgerEntry, LineItem } from '../lib/types';
@@ -23,7 +24,33 @@ interface Truth {
   label: string;
   expected_verdict: string;
   expect_checks: string[];
-  truth: (Partial<Invoice> & { line_items: LineItem[] }) | null;
+  truth: (Partial<Invoice> & {
+    line_items: LineItem[];
+    printed_invoice_date?: string | null;
+    printed_due_date?: string | null;
+  }) | null;
+}
+
+/**
+ * --answer-key mode: skip the AI and feed the checks a perfect reading of each sample.
+ * This separates two questions: "do the rules give the right verdict when the reading is right?"
+ * (answered here, no API key needed) and "does the AI read correctly?" (answered by the normal run).
+ */
+const ANSWER_KEY_MODE = process.argv.includes('--answer-key');
+
+function perfectReading(truth: Truth['truth']): Invoice {
+  if (!truth) return coerceInvoice({ document_type: 'other', legibility: 'clear' });
+  return coerceInvoice({
+    ...truth,
+    document_type: 'invoice',
+    legibility: 'clear',
+    as_printed: {
+      invoice_number: truth.invoice_number ?? null,
+      invoice_date: truth.printed_invoice_date ?? null,
+      due_date: truth.printed_due_date ?? null,
+      total: null,
+    },
+  });
 }
 
 interface FieldResult {
@@ -58,13 +85,13 @@ function compare(truth: NonNullable<Truth['truth']>, got: Invoice): FieldResult[
 }
 
 async function main() {
-  if (!process.env.GEMINI_API_KEY) {
+  if (!ANSWER_KEY_MODE && !process.env.GEMINI_API_KEY) {
     console.error('GEMINI_API_KEY is not set. Put it in .env.local and run again.');
     process.exit(1);
   }
   const root = process.cwd();
   const truths: Truth[] = JSON.parse(await readFile(path.join(root, 'samples', 'truth.json'), 'utf8'));
-  const only = process.argv.slice(2);
+  const only = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
   const today = new Date().toISOString().slice(0, 10);
   const ledger: LedgerEntry[] = [];
   const run: unknown[] = [];
@@ -82,9 +109,12 @@ async function main() {
     process.stdout.write(`${sample.file} ... `);
     let outcome: Record<string, unknown>;
     try {
-      const { invoice, model: usedModel, elapsed_ms } = await extractInvoice(bytes, mimeType);
+      const { invoice, model: usedModel, elapsed_ms } = ANSWER_KEY_MODE
+        ? { invoice: perfectReading(sample.truth), model: 'none (answer key fed straight to the checks)', elapsed_ms: 0 }
+        : await extractInvoice(bytes, mimeType);
       model = usedModel;
-      const review = reviewInvoice(invoice, { ledger, fileHash, today });
+      const sourceKind = mimeType === 'application/pdf' ? 'pdf' : 'image';
+      const review = reviewInvoice(invoice, { ledger, fileHash, today, sourceKind });
       const fields = sample.truth ? compare(sample.truth, invoice) : [];
       const wrong = fields.filter((f) => !f.correct);
       const flagged = review.checks.filter((c) => c.severity !== 'pass').map((c) => `${c.severity}:${c.id}`);
@@ -131,17 +161,20 @@ async function main() {
       console.log(`ERROR: ${message}`);
     }
     run.push(outcome);
-    await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
+    if (!ANSWER_KEY_MODE) await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
   }
 
   const markdown =
-    `# Verification run (generated, not edited by hand)\n\n` +
-    `- Date: ${today}\n- Model: ${model || 'n/a'}\n- Command: \`npm run verify\`\n\n` +
+    `# ${ANSWER_KEY_MODE ? 'Rules-only run against the answer key' : 'Verification run'} (generated, not edited by hand)\n\n` +
+    `- Date: ${today}\n- Reader: ${model || 'n/a'}\n- Command: \`npm run verify${ANSWER_KEY_MODE ? ' -- --answer-key' : ''}\`\n\n` +
+    (ANSWER_KEY_MODE
+      ? 'No AI was involved in this run. Each sample\'s known-correct values were given to the checks, to show what verdict the rules reach when the reading is perfect.\n\n'
+      : '') +
     `"Silent error" means a field was wrong and the tool still said "ready". That is the outcome to worry about.\n\n` +
     `| Sample | Fields correct | Wrong fields | Verdict | Expected | As expected | Silent error | Time |\n` +
     `|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n\n## Details\n\n${details.join('\n')}`;
   await mkdir(path.join(root, 'docs'), { recursive: true });
-  const suffix = only.length ? '-partial' : '';
+  const suffix = (ANSWER_KEY_MODE ? '-answer-key' : '') + (only.length ? '-partial' : '');
   await writeFile(path.join(root, 'docs', `verification-run${suffix}.md`), markdown);
   await writeFile(path.join(root, 'docs', `verification-run${suffix}.json`), JSON.stringify(run, null, 2) + '\n');
   console.log(`\nWrote docs/verification-run${suffix}.md and .json`);

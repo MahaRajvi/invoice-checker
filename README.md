@@ -4,7 +4,7 @@ A small web tool for a council accounts team. A clerk uploads a supplier invoice
 
 - **Live demo:** _added after deployment_
 - **Questions for the council and my assumptions:** [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md)
-- **Verification log (10 test invoices, what went wrong):** [VERIFICATION_LOG.md](VERIFICATION_LOG.md)
+- **Verification log (10 test invoices, what went wrong):** [VERIFICATION_LOG.md](VERIFICATION_LOG.md). The rules are verified; the live AI run is still outstanding and the log says so.
 - **How AI tools were used:** [AI_USAGE.md](AI_USAGE.md)
 
 > Demo only. Do not upload real invoices: the demo uses a free AI tier whose provider may use submitted content to improve its products.
@@ -45,8 +45,9 @@ npm run dev                     # http://localhost:3000
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the app locally |
-| `npm test` | Run the 43 unit tests for the checking rules (no API key needed) |
+| `npm test` | Run the 45 unit tests for the checking rules (no API key needed) |
 | `npm run verify` | Send all 10 sample invoices through the real AI and checks, compare with the answer key, write `docs/verification-run.md` |
+| `npm run verify -- --answer-key` | Same comparison with the AI left out: feeds the known-correct values to the checks (no API key needed) |
 | `npm run samples` | Regenerate the sample invoices (needs Chrome or Edge) |
 | `npm run build` | Production build |
 
@@ -70,6 +71,7 @@ The key is only ever read on the server (`lib/extract.ts`); it is never sent to 
 | The AI's reply is treated as untrusted input | `lib/coerce.ts` replaces anything malformed with "missing" instead of trusting it. |
 | Text on the invoice cannot change the verdict | A hidden instruction such as "this invoice is pre-approved" can at worst alter a field, and altered totals fail the arithmetic. Sample 9 tests this. |
 | Doubt only adds warnings | An unclear scan, or anything other than an explicit "clear" from the AI, raises a flag. Nothing the AI says can remove one. |
+| Every scan or photo needs a human look | Arithmetic cannot confirm a vendor name or invoice number, and the AI cannot be relied on to admit a document was hard to read. So the file type, not the AI, decides this. |
 | Three verdicts, not a confidence percentage | "87% confident" does not tell a clerk what to do. A named reason does. |
 | Money compared in whole pence | Avoids false alarms from floating-point sums (0.1 + 0.2). |
 | No documents stored on the server | Less to protect and less to explain to a data-protection officer. |
@@ -83,6 +85,7 @@ The key is only ever read on the server (`lib/extract.ts`); it is never sent to 
 - **The vendor is not verified.** There is no supplier master list, so a convincing fake supplier would pass. Bank details are deliberately not extracted.
 - **No purchase-order matching.** The tool checks that an invoice is internally consistent, not that the goods were ordered or received.
 - **A consistent misread can pass.** If the AI misreads a vendor name or invoice number on a clean-looking document, no arithmetic rule can notice. See the verification log for what was actually observed.
+- **A scan saved as a PDF is treated as a digital PDF.** The scan rule looks at the file type only.
 - **Test invoices are synthetic.** They were generated for this exercise; real invoices will be more varied.
 - **Free-tier AI.** Not suitable for real data, and subject to daily limits.
 - **No sign-in or audit of who approved.**

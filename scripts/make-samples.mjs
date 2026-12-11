@@ -390,8 +390,6 @@ await browser.close();
 const strip = (invoice) => {
   const copy = { ...invoice };
   delete copy.vendor_address;
-  delete copy.printed_invoice_date;
-  delete copy.printed_due_date;
   return copy;
 };
 await writeFile(

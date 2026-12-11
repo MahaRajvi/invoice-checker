@@ -102,6 +102,8 @@ export interface ReviewContext {
   fileHash: string | null;
   /** ISO yyyy-mm-dd. Passed in so the rules are testable. */
   today: string;
+  /** 'image' for a scan or photo. Known from the file itself, so it does not depend on the AI's honesty. */
+  sourceKind?: 'pdf' | 'image';
   /** Fields the clerk has typed over. Any edit means the result is no longer purely what was read. */
   editedFields?: string[];
 }

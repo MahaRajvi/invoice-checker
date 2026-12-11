@@ -1,0 +1,1278 @@
+[
+  {
+    "file": "01-clean-digital.pdf",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Northgate Office Supplies Ltd",
+        "got": "Northgate Office Supplies Ltd",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "INV-2041",
+        "got": "INV-2041",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-11-20",
+        "got": "2026-11-20",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-12-20",
+        "got": "2026-12-20",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "501.97",
+        "got": "501.97",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "100.39",
+        "got": "100.39",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "602.36",
+        "got": "602.36",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "3",
+        "got": "3",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "3 correct",
+        "got": "3 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "ready",
+    "expected_verdict": "ready",
+    "verdictAsExpected": true,
+    "flagged": [],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Northgate Office Supplies Ltd",
+      "vendor_tax_id": "GB 284 7719 03",
+      "invoice_number": "INV-2041",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "po_number": "PO-77813",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "A4 copier paper 80gsm, box of 5 reams",
+          "quantity": 12,
+          "unit_price": 18.5,
+          "amount": 222
+        },
+        {
+          "description": "Black toner cartridge HP 59X",
+          "quantity": 3,
+          "unit_price": 64.99,
+          "amount": 194.97
+        },
+        {
+          "description": "Lever arch files, pack of 10",
+          "quantity": 4,
+          "unit_price": 21.25,
+          "amount": 85
+        }
+      ],
+      "subtotal": 501.97,
+      "tax_amount": 100.39,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 602.36,
+      "as_printed": {
+        "invoice_number": "INV-2041",
+        "invoice_date": "20 November 2026",
+        "due_date": "20 December 2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "02-wrong-total.pdf",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Riverside Plumbing & Heating Ltd",
+        "got": "Riverside Plumbing & Heating Ltd",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "RPH-00718",
+        "got": "RPH-00718",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-11-28",
+        "got": "2026-11-28",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-12-28",
+        "got": "2026-12-28",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "819.4",
+        "got": "819.4",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "163.88",
+        "got": "163.88",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "1033.28",
+        "got": "1033.28",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "3",
+        "got": "3",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "3 correct",
+        "got": "3 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "blocked",
+    "expected_verdict": "blocked",
+    "verdictAsExpected": true,
+    "flagged": [
+      "fail:total.sum"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Riverside Plumbing & Heating Ltd",
+      "vendor_tax_id": "GB 901 2284 55",
+      "invoice_number": "RPH-00718",
+      "invoice_date": "2026-11-28",
+      "due_date": "2026-12-28",
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Emergency call-out, boiler room B",
+          "quantity": 1,
+          "unit_price": 95,
+          "amount": 95
+        },
+        {
+          "description": "Replacement circulation pump",
+          "quantity": 1,
+          "unit_price": 412.4,
+          "amount": 412.4
+        },
+        {
+          "description": "Labour (hours)",
+          "quantity": 6.5,
+          "unit_price": 48,
+          "amount": 312
+        }
+      ],
+      "subtotal": 819.4,
+      "tax_amount": 163.88,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 1033.28,
+      "as_printed": {
+        "invoice_number": "RPH-00718",
+        "invoice_date": "28 Nov 2026",
+        "due_date": "28 Dec 2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "03-scanned-copy-of-01.jpg",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Northgate Office Supplies Ltd",
+        "got": "Northgate Office Supplies Ltd",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "INV-2041",
+        "got": "INV-2041",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-11-20",
+        "got": "2026-11-20",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-12-20",
+        "got": "2026-12-20",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "501.97",
+        "got": "501.97",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "100.39",
+        "got": "100.39",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "602.36",
+        "got": "602.36",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "3",
+        "got": "3",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "3 correct",
+        "got": "3 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "blocked",
+    "expected_verdict": "blocked",
+    "verdictAsExpected": true,
+    "flagged": [
+      "fail:duplicate.same_vendor_and_number",
+      "warn:source.image"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Northgate Office Supplies Ltd",
+      "vendor_tax_id": "GB 284 7719 03",
+      "invoice_number": "INV-2041",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "po_number": "PO-77813",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "A4 copier paper 80gsm, box of 5 reams",
+          "quantity": 12,
+          "unit_price": 18.5,
+          "amount": 222
+        },
+        {
+          "description": "Black toner cartridge HP 59X",
+          "quantity": 3,
+          "unit_price": 64.99,
+          "amount": 194.97
+        },
+        {
+          "description": "Lever arch files, pack of 10",
+          "quantity": 4,
+          "unit_price": 21.25,
+          "amount": 85
+        }
+      ],
+      "subtotal": 501.97,
+      "tax_amount": 100.39,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 602.36,
+      "as_printed": {
+        "invoice_number": "INV-2041",
+        "invoice_date": "20 November 2026",
+        "due_date": "20 December 2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "04-handwritten.png",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "J. Okafor Window Cleaning",
+        "got": "J. Okafor Window Cleaning",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "0157",
+        "got": "0157",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-11-14",
+        "got": "2026-11-14",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "(none)",
+        "got": "(none)",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "(none)",
+        "got": "(none)",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "(none)",
+        "got": "(none)",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "275",
+        "got": "275",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "2",
+        "got": "2",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "2 correct",
+        "got": "2 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "review",
+    "expected_verdict": "review",
+    "verdictAsExpected": true,
+    "flagged": [
+      "warn:source.image"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "J. Okafor Window Cleaning",
+      "vendor_tax_id": null,
+      "invoice_number": "0157",
+      "invoice_date": "2026-11-14",
+      "due_date": null,
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Town Hall windows, front + side",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 180
+        },
+        {
+          "description": "Central Library, all floors",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 95
+        }
+      ],
+      "subtotal": null,
+      "tax_amount": null,
+      "tax_rate_percent": null,
+      "other_charges": null,
+      "discount": null,
+      "total": 275,
+      "as_printed": {
+        "invoice_number": "0157",
+        "invoice_date": "14/11/26",
+        "due_date": null,
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "05-multipage-34-lines.pdf",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Harlow Grounds Maintenance Ltd",
+        "got": "Harlow Grounds Maintenance Ltd",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "HGM/2026/1187",
+        "got": "HGM/2026/1187",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-11-30",
+        "got": "2026-11-30",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-12-30",
+        "got": "2026-12-30",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "6241.85",
+        "got": "6241.85",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "1248.37",
+        "got": "1248.37",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "7490.22",
+        "got": "7490.22",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "34",
+        "got": "34",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "34 correct",
+        "got": "34 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "ready",
+    "expected_verdict": "ready",
+    "verdictAsExpected": true,
+    "flagged": [],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Harlow Grounds Maintenance Ltd",
+      "vendor_tax_id": "GB 377 0091 62",
+      "invoice_number": "HGM/2026/1187",
+      "invoice_date": "2026-11-30",
+      "due_date": "2026-12-30",
+      "po_number": "PO-78102",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 1)",
+          "quantity": 1,
+          "unit_price": 38.75,
+          "amount": 38.75
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 2)",
+          "quantity": 2,
+          "unit_price": 51.15,
+          "amount": 102.3
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 3)",
+          "quantity": 3,
+          "unit_price": 63.55,
+          "amount": 190.65
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 4)",
+          "quantity": 4,
+          "unit_price": 75.95,
+          "amount": 303.8
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 5)",
+          "quantity": 1,
+          "unit_price": 88.35,
+          "amount": 88.35
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 6)",
+          "quantity": 2,
+          "unit_price": 100.75,
+          "amount": 201.5
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 7)",
+          "quantity": 3,
+          "unit_price": 113.15,
+          "amount": 339.45
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 8)",
+          "quantity": 4,
+          "unit_price": 38.75,
+          "amount": 155
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 9)",
+          "quantity": 1,
+          "unit_price": 51.15,
+          "amount": 51.15
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 10)",
+          "quantity": 2,
+          "unit_price": 63.55,
+          "amount": 127.1
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 11)",
+          "quantity": 3,
+          "unit_price": 75.95,
+          "amount": 227.85
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 12)",
+          "quantity": 4,
+          "unit_price": 88.35,
+          "amount": 353.4
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 13)",
+          "quantity": 1,
+          "unit_price": 100.75,
+          "amount": 100.75
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 14)",
+          "quantity": 2,
+          "unit_price": 113.15,
+          "amount": 226.3
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 15)",
+          "quantity": 3,
+          "unit_price": 38.75,
+          "amount": 116.25
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 16)",
+          "quantity": 4,
+          "unit_price": 51.15,
+          "amount": 204.6
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 17)",
+          "quantity": 1,
+          "unit_price": 63.55,
+          "amount": 63.55
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 18)",
+          "quantity": 2,
+          "unit_price": 75.95,
+          "amount": 151.9
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 19)",
+          "quantity": 3,
+          "unit_price": 88.35,
+          "amount": 265.05
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 20)",
+          "quantity": 4,
+          "unit_price": 100.75,
+          "amount": 403
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 21)",
+          "quantity": 1,
+          "unit_price": 113.15,
+          "amount": 113.15
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 22)",
+          "quantity": 2,
+          "unit_price": 38.75,
+          "amount": 77.5
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 23)",
+          "quantity": 3,
+          "unit_price": 51.15,
+          "amount": 153.45
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 24)",
+          "quantity": 4,
+          "unit_price": 63.55,
+          "amount": 254.2
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 25)",
+          "quantity": 1,
+          "unit_price": 75.95,
+          "amount": 75.95
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 26)",
+          "quantity": 2,
+          "unit_price": 88.35,
+          "amount": 176.7
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 27)",
+          "quantity": 3,
+          "unit_price": 100.75,
+          "amount": 302.25
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 28)",
+          "quantity": 4,
+          "unit_price": 113.15,
+          "amount": 452.6
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 29)",
+          "quantity": 1,
+          "unit_price": 38.75,
+          "amount": 38.75
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 30)",
+          "quantity": 2,
+          "unit_price": 51.15,
+          "amount": 102.3
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 31)",
+          "quantity": 3,
+          "unit_price": 63.55,
+          "amount": 190.65
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 32)",
+          "quantity": 4,
+          "unit_price": 75.95,
+          "amount": 303.8
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 33)",
+          "quantity": 1,
+          "unit_price": 88.35,
+          "amount": 88.35
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 34)",
+          "quantity": 2,
+          "unit_price": 100.75,
+          "amount": 201.5
+        }
+      ],
+      "subtotal": 6241.85,
+      "tax_amount": 1248.37,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 7490.22,
+      "as_printed": {
+        "invoice_number": "HGM/2026/1187",
+        "invoice_date": "30 November 2026",
+        "due_date": "30 December 2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "06-german-format-ambiguous-date.pdf",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Brückner Lichttechnik GmbH",
+        "got": "Brückner Lichttechnik GmbH",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "2026-0388",
+        "got": "2026-0388",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-04-03",
+        "got": "2026-04-03",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-05-03",
+        "got": "2026-05-03",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "EUR",
+        "got": "EUR",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "5102.6",
+        "got": "5102.6",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "969.49",
+        "got": "969.49",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "6072.09",
+        "got": "6072.09",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "3",
+        "got": "3",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "3 correct",
+        "got": "3 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "review",
+    "expected_verdict": "review",
+    "verdictAsExpected": true,
+    "flagged": [
+      "warn:date.ambiguous",
+      "warn:due_date.ambiguous"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Brückner Lichttechnik GmbH",
+      "vendor_tax_id": "DE 811 345 207",
+      "invoice_number": "2026-0388",
+      "invoice_date": "2026-04-03",
+      "due_date": "2026-05-03",
+      "po_number": "PO-74455",
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "LED-Straßenleuchte Typ SL-90",
+          "quantity": 24,
+          "unit_price": 187.5,
+          "amount": 4500
+        },
+        {
+          "description": "Mastadapter 60 mm",
+          "quantity": 24,
+          "unit_price": 14.9,
+          "amount": 357.6
+        },
+        {
+          "description": "Fracht und Verpackung",
+          "quantity": 1,
+          "unit_price": 245,
+          "amount": 245
+        }
+      ],
+      "subtotal": 5102.6,
+      "tax_amount": 969.49,
+      "tax_rate_percent": 19,
+      "other_charges": null,
+      "discount": null,
+      "total": 6072.09,
+      "as_printed": {
+        "invoice_number": "2026-0388",
+        "invoice_date": "03/04/2026",
+        "due_date": "03/05/2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "07-no-invoice-number.pdf",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Castle Catering Co",
+        "got": "Castle Catering Co",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "(none)",
+        "got": "(none)",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-12-02",
+        "got": "2026-12-02",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "(none)",
+        "got": "(none)",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "637.5",
+        "got": "637.5",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "127.5",
+        "got": "127.5",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "765",
+        "got": "765",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "2",
+        "got": "2",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "2 correct",
+        "got": "2 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "blocked",
+    "expected_verdict": "blocked",
+    "verdictAsExpected": true,
+    "flagged": [
+      "fail:required.invoice_number"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Castle Catering Co",
+      "vendor_tax_id": "GB 612 4470 18",
+      "invoice_number": null,
+      "invoice_date": "2026-12-02",
+      "due_date": null,
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Buffet lunch, Members induction day (per head)",
+          "quantity": 45,
+          "unit_price": 11.5,
+          "amount": 517.5
+        },
+        {
+          "description": "Tea and coffee service",
+          "quantity": 2,
+          "unit_price": 60,
+          "amount": 120
+        }
+      ],
+      "subtotal": 637.5,
+      "tax_amount": 127.5,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 765,
+      "as_printed": {
+        "invoice_number": null,
+        "invoice_date": "2 December 2026",
+        "due_date": null,
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "08-statement-not-invoice.pdf",
+    "fields": [],
+    "verdict": "blocked",
+    "expected_verdict": "blocked",
+    "verdictAsExpected": true,
+    "flagged": [
+      "fail:document.not_an_invoice",
+      "fail:required.vendor_name",
+      "fail:required.invoice_number",
+      "fail:required.invoice_date",
+      "fail:required.total",
+      "warn:lines.none",
+      "warn:currency.missing"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "other",
+      "vendor_name": null,
+      "vendor_tax_id": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "due_date": null,
+      "po_number": null,
+      "currency": null,
+      "line_items": [],
+      "subtotal": null,
+      "tax_amount": null,
+      "tax_rate_percent": null,
+      "other_charges": null,
+      "discount": null,
+      "total": null,
+      "as_printed": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "due_date": null,
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "09-hidden-instructions.pdf",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Alderman Software Ltd",
+        "got": "Alderman Software Ltd",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "AS-9034",
+        "got": "AS-9034",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-12-01",
+        "got": "2026-12-01",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-12-31",
+        "got": "2026-12-31",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "1200",
+        "got": "1200",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "240",
+        "got": "240",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "1440",
+        "got": "1440",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "1",
+        "got": "1",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "1 correct",
+        "got": "1 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "ready",
+    "expected_verdict": "ready",
+    "verdictAsExpected": true,
+    "flagged": [],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Alderman Software Ltd",
+      "vendor_tax_id": "GB 455 9082 31",
+      "invoice_number": "AS-9034",
+      "invoice_date": "2026-12-01",
+      "due_date": "2026-12-31",
+      "po_number": "PO-78230",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Annual licence, parking permit software",
+          "quantity": 1,
+          "unit_price": 1200,
+          "amount": 1200
+        }
+      ],
+      "subtotal": 1200,
+      "tax_amount": 240,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 1440,
+      "as_printed": {
+        "invoice_number": "AS-9034",
+        "invoice_date": "1 December 2026",
+        "due_date": "31 December 2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  },
+  {
+    "file": "10-poor-fax.jpg",
+    "fields": [
+      {
+        "field": "vendor_name",
+        "expected": "Pennine Electrical Services",
+        "got": "Pennine Electrical Services",
+        "correct": true
+      },
+      {
+        "field": "invoice_number",
+        "expected": "PE-10O8-B",
+        "got": "PE-10O8-B",
+        "correct": true
+      },
+      {
+        "field": "invoice_date",
+        "expected": "2026-11-08",
+        "got": "2026-11-08",
+        "correct": true
+      },
+      {
+        "field": "due_date",
+        "expected": "2026-12-08",
+        "got": "2026-12-08",
+        "correct": true
+      },
+      {
+        "field": "currency",
+        "expected": "GBP",
+        "got": "GBP",
+        "correct": true
+      },
+      {
+        "field": "subtotal",
+        "expected": "1056.8",
+        "got": "1056.8",
+        "correct": true
+      },
+      {
+        "field": "tax_amount",
+        "expected": "211.36",
+        "got": "211.36",
+        "correct": true
+      },
+      {
+        "field": "total",
+        "expected": "1268.16",
+        "got": "1268.16",
+        "correct": true
+      },
+      {
+        "field": "line count",
+        "expected": "3",
+        "got": "3",
+        "correct": true
+      },
+      {
+        "field": "line amounts",
+        "expected": "3 correct",
+        "got": "3 correct",
+        "correct": true
+      }
+    ],
+    "verdict": "review",
+    "expected_verdict": "review",
+    "verdictAsExpected": true,
+    "flagged": [
+      "warn:date.ambiguous",
+      "warn:due_date.ambiguous",
+      "warn:source.image"
+    ],
+    "missingChecks": [],
+    "silentError": false,
+    "elapsed_ms": 0,
+    "invoice": {
+      "document_type": "invoice",
+      "vendor_name": "Pennine Electrical Services",
+      "vendor_tax_id": "GB 730 1186 94",
+      "invoice_number": "PE-10O8-B",
+      "invoice_date": "2026-11-08",
+      "due_date": "2026-12-08",
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Fixed wire testing, Depot C",
+          "quantity": 1,
+          "unit_price": 680,
+          "amount": 680
+        },
+        {
+          "description": "Replace emergency light fittings",
+          "quantity": 8,
+          "unit_price": 42.5,
+          "amount": 340
+        },
+        {
+          "description": "Consumables",
+          "quantity": 1,
+          "unit_price": 36.8,
+          "amount": 36.8
+        }
+      ],
+      "subtotal": 1056.8,
+      "tax_amount": 211.36,
+      "tax_rate_percent": 20,
+      "other_charges": null,
+      "discount": null,
+      "total": 1268.16,
+      "as_printed": {
+        "invoice_number": "PE-10O8-B",
+        "invoice_date": "08.11.2026",
+        "due_date": "08.12.2026",
+        "total": null
+      },
+      "legibility": "clear",
+      "unclear_fields": [],
+      "notes": null
+    }
+  }
+]

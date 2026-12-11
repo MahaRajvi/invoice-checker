@@ -9,7 +9,9 @@
       "vendor_tax_id": "GB 284 7719 03",
       "invoice_number": "INV-2041",
       "invoice_date": "2026-11-20",
+      "printed_invoice_date": "20 November 2026",
       "due_date": "2026-12-20",
+      "printed_due_date": "20 December 2026",
       "po_number": "PO-77813",
       "currency": "GBP",
       "line_items": [
@@ -50,7 +52,9 @@
       "vendor_tax_id": "GB 901 2284 55",
       "invoice_number": "RPH-00718",
       "invoice_date": "2026-11-28",
+      "printed_invoice_date": "28 Nov 2026",
       "due_date": "2026-12-28",
+      "printed_due_date": "28 Dec 2026",
       "po_number": null,
       "currency": "GBP",
       "line_items": [
@@ -91,7 +95,9 @@
       "vendor_tax_id": "GB 284 7719 03",
       "invoice_number": "INV-2041",
       "invoice_date": "2026-11-20",
+      "printed_invoice_date": "20 November 2026",
       "due_date": "2026-12-20",
+      "printed_due_date": "20 December 2026",
       "po_number": "PO-77813",
       "currency": "GBP",
       "line_items": [
@@ -130,7 +136,9 @@
       "vendor_tax_id": null,
       "invoice_number": "0157",
       "invoice_date": "2026-11-14",
+      "printed_invoice_date": "14/11/26",
       "due_date": null,
+      "printed_due_date": null,
       "po_number": null,
       "currency": "GBP",
       "line_items": [
@@ -163,7 +171,9 @@
       "vendor_tax_id": "GB 377 0091 62",
       "invoice_number": "HGM/2026/1187",
       "invoice_date": "2026-11-30",
+      "printed_invoice_date": "30 November 2026",
       "due_date": "2026-12-30",
+      "printed_due_date": "30 December 2026",
       "po_number": "PO-78102",
       "currency": "GBP",
       "line_items": [
@@ -390,7 +400,9 @@
       "vendor_tax_id": "DE 811 345 207",
       "invoice_number": "2026-0388",
       "invoice_date": "2026-04-03",
+      "printed_invoice_date": "03/04/2026",
       "due_date": "2026-05-03",
+      "printed_due_date": "03/05/2026",
       "po_number": "PO-74455",
       "currency": "EUR",
       "line_items": [
@@ -431,7 +443,9 @@
       "vendor_tax_id": "GB 612 4470 18",
       "invoice_number": null,
       "invoice_date": "2026-12-02",
+      "printed_invoice_date": "2 December 2026",
       "due_date": null,
+      "printed_due_date": null,
       "po_number": null,
       "currency": "GBP",
       "line_items": [
@@ -473,7 +487,9 @@
       "vendor_tax_id": "GB 455 9082 31",
       "invoice_number": "AS-9034",
       "invoice_date": "2026-12-01",
+      "printed_invoice_date": "1 December 2026",
       "due_date": "2026-12-31",
+      "printed_due_date": "31 December 2026",
       "po_number": "PO-78230",
       "currency": "GBP",
       "line_items": [
@@ -500,7 +516,9 @@
       "vendor_tax_id": "GB 730 1186 94",
       "invoice_number": "PE-10O8-B",
       "invoice_date": "2026-11-08",
+      "printed_invoice_date": "08.11.2026",
       "due_date": "2026-12-08",
+      "printed_due_date": "08.12.2026",
       "po_number": null,
       "currency": "GBP",
       "line_items": [

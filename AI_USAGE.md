@@ -7,7 +7,7 @@ The brief welcomes AI tools and asks for an honest account. This is it.
 | Tool | Used for |
 |---|---|
 | **Claude Code** (Anthropic's coding agent, desktop app) | Planning, writing the code, tests and documents, running commands, driving a browser to test the screen |
-| **Google Gemini API** (`gemini-3.5-flash-lite`, free tier) | The invoice reader inside the product |
+| **Google Gemini API** (`gemini-3.5-flash-lite`, free tier) | The invoice reader inside the product (written, not yet run live; see the verification log) |
 | Chrome via `playwright-core` | Rendering the made-up test invoices to PDF and to scan-like images |
 
 ## How the work was split
@@ -49,6 +49,7 @@ Being responsible for every line means knowing where the tool slipped. Each of t
 | The VAT-rate check raised a false alarm on invoices with a discount | A unit test for delivery charges and discounts | Accept the common taxable bases; the rule only warns |
 | A zero-or-negative total was reported twice | Reading the code against its test | One code path |
 | A clerk could type over the printed total until the sums passed, and the tool then said "Ready to approve" | Using the app in a browser | Any hand-edit now forces confirmation and is recorded; test added |
+| The handwritten invoice was only flagged if the AI itself reported it as hard to read, the kind of self-report the design says not to rely on | Running the rules against the answer key for all ten samples | New rule: every scan or photo needs a human look, whatever the AI says |
 | One `git add` failed on a wrong path and a commit silently missed two folders | Checking `git status` after committing | Commits redone before pushing |
 | A web summary of the Gemini documentation gave conflicting model names and method names | Reading the installed SDK's own type definitions instead of trusting the summary | Code written against the installed version |
 
@@ -56,10 +57,11 @@ Mistakes made by the invoice reader itself are in [VERIFICATION_LOG.md](VERIFICA
 
 ## Checks that were run
 
-- `npm test`: 43 unit tests on the rules, duplicate detection and input clean-up.
+- `npm test`: 45 unit tests on the rules, duplicate detection and input clean-up.
 - `npx tsc --noEmit`, `npm run lint`, `npm run build`: all clean.
 - Manual browser test of the full flow: upload, blocked verdict, correcting a value, confirmation, approval, duplicate on re-upload.
-- `npm run verify`: ten sample invoices through the real AI, compared field by field with the answer key.
+- `npm run verify -- --answer-key`: the rules run against all ten sample invoices using their known-correct values.
+- **Not yet run:** `npm run verify` with the real AI reader. It needs a Gemini API key. The code that calls Gemini is type-checked against the installed library but has not made a live call.
 
 ## What a reviewer should still be sceptical about
 

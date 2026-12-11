@@ -38,6 +38,7 @@ export function reviewInvoice(invoice: Invoice, context: ReviewContext): Review 
     ...checkCurrency(invoice),
     ...checkLegibility(invoice),
     ...findDuplicates(invoice, context.fileHash, context.ledger),
+    ...checkSourceKind(context.sourceKind),
     ...checkClerkEdits(context.editedFields ?? []),
   ];
   return { verdict: verdictFor(checks), checks, fieldStatus: fieldStatusFor(checks) };
@@ -60,6 +61,22 @@ function fieldStatusFor(checks: Check[]): Record<FieldKey, FieldStatus> {
     }
   }
   return status;
+}
+
+/**
+ * Scans, photos and handwriting are where misreads happen, and a misread vendor name or invoice
+ * number cannot be caught by arithmetic. Whether the AI admits a document was hard to read is not
+ * something to rely on, so every image upload needs a human look regardless of what the AI says.
+ */
+function checkSourceKind(sourceKind: 'pdf' | 'image' | undefined): Check[] {
+  if (sourceKind !== 'image') return [];
+  return [{
+    id: 'source.image',
+    severity: 'warn',
+    title: 'This is a scan or photo, not a digital PDF',
+    detail: 'Text in an image is read less reliably. The sums are checked by the tool, but the vendor name and invoice number can only be confirmed by comparing them with the document.',
+    fields: ['vendor_name', 'invoice_number'],
+  }];
 }
 
 /**
