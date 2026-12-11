@@ -1,0 +1,532 @@
+[
+  {
+    "file": "01-clean-digital.pdf",
+    "label": "1. Clean digital invoice",
+    "expected_verdict": "ready",
+    "expect_checks": [],
+    "truth": {
+      "vendor_name": "Northgate Office Supplies Ltd",
+      "vendor_tax_id": "GB 284 7719 03",
+      "invoice_number": "INV-2041",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "po_number": "PO-77813",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "A4 copier paper 80gsm, box of 5 reams",
+          "quantity": 12,
+          "unit_price": 18.5,
+          "amount": 222
+        },
+        {
+          "description": "Black toner cartridge HP 59X",
+          "quantity": 3,
+          "unit_price": 64.99,
+          "amount": 194.97
+        },
+        {
+          "description": "Lever arch files, pack of 10",
+          "quantity": 4,
+          "unit_price": 21.25,
+          "amount": 85
+        }
+      ],
+      "subtotal": 501.97,
+      "tax_rate_percent": 20,
+      "tax_amount": 100.39,
+      "total": 602.36
+    }
+  },
+  {
+    "file": "02-wrong-total.pdf",
+    "label": "2. Total does not add up",
+    "expected_verdict": "blocked",
+    "expect_checks": [
+      "total.sum"
+    ],
+    "truth": {
+      "vendor_name": "Riverside Plumbing & Heating Ltd",
+      "vendor_tax_id": "GB 901 2284 55",
+      "invoice_number": "RPH-00718",
+      "invoice_date": "2026-11-28",
+      "due_date": "2026-12-28",
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Emergency call-out, boiler room B",
+          "quantity": 1,
+          "unit_price": 95,
+          "amount": 95
+        },
+        {
+          "description": "Replacement circulation pump",
+          "quantity": 1,
+          "unit_price": 412.4,
+          "amount": 412.4
+        },
+        {
+          "description": "Labour (hours)",
+          "quantity": 6.5,
+          "unit_price": 48,
+          "amount": 312
+        }
+      ],
+      "subtotal": 819.4,
+      "tax_rate_percent": 20,
+      "tax_amount": 163.88,
+      "total": 1033.28
+    }
+  },
+  {
+    "file": "03-scanned-copy-of-01.jpg",
+    "label": "3. Scanned copy of invoice 1",
+    "expected_verdict": "blocked",
+    "expect_checks": [
+      "duplicate.same_vendor_and_number"
+    ],
+    "truth": {
+      "vendor_name": "Northgate Office Supplies Ltd",
+      "vendor_tax_id": "GB 284 7719 03",
+      "invoice_number": "INV-2041",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "po_number": "PO-77813",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "A4 copier paper 80gsm, box of 5 reams",
+          "quantity": 12,
+          "unit_price": 18.5,
+          "amount": 222
+        },
+        {
+          "description": "Black toner cartridge HP 59X",
+          "quantity": 3,
+          "unit_price": 64.99,
+          "amount": 194.97
+        },
+        {
+          "description": "Lever arch files, pack of 10",
+          "quantity": 4,
+          "unit_price": 21.25,
+          "amount": 85
+        }
+      ],
+      "subtotal": 501.97,
+      "tax_rate_percent": 20,
+      "tax_amount": 100.39,
+      "total": 602.36
+    }
+  },
+  {
+    "file": "04-handwritten.png",
+    "label": "4. Handwritten invoice",
+    "expected_verdict": "review",
+    "expect_checks": [],
+    "truth": {
+      "vendor_name": "J. Okafor Window Cleaning",
+      "vendor_tax_id": null,
+      "invoice_number": "0157",
+      "invoice_date": "2026-11-14",
+      "due_date": null,
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Town Hall windows, front + side",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 180
+        },
+        {
+          "description": "Central Library, all floors",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 95
+        }
+      ],
+      "subtotal": null,
+      "tax_rate_percent": null,
+      "tax_amount": null,
+      "total": 275
+    }
+  },
+  {
+    "file": "05-multipage-34-lines.pdf",
+    "label": "5. Two pages, 34 lines",
+    "expected_verdict": "ready",
+    "expect_checks": [],
+    "truth": {
+      "vendor_name": "Harlow Grounds Maintenance Ltd",
+      "vendor_tax_id": "GB 377 0091 62",
+      "invoice_number": "HGM/2026/1187",
+      "invoice_date": "2026-11-30",
+      "due_date": "2026-12-30",
+      "po_number": "PO-78102",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 1)",
+          "quantity": 1,
+          "unit_price": 38.75,
+          "amount": 38.75
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 2)",
+          "quantity": 2,
+          "unit_price": 51.15,
+          "amount": 102.3
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 3)",
+          "quantity": 3,
+          "unit_price": 63.55,
+          "amount": 190.65
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 4)",
+          "quantity": 4,
+          "unit_price": 75.95,
+          "amount": 303.8
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 5)",
+          "quantity": 1,
+          "unit_price": 88.35,
+          "amount": 88.35
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 6)",
+          "quantity": 2,
+          "unit_price": 100.75,
+          "amount": 201.5
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 7)",
+          "quantity": 3,
+          "unit_price": 113.15,
+          "amount": 339.45
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 8)",
+          "quantity": 4,
+          "unit_price": 38.75,
+          "amount": 155
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 9)",
+          "quantity": 1,
+          "unit_price": 51.15,
+          "amount": 51.15
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 10)",
+          "quantity": 2,
+          "unit_price": 63.55,
+          "amount": 127.1
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 11)",
+          "quantity": 3,
+          "unit_price": 75.95,
+          "amount": 227.85
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 12)",
+          "quantity": 4,
+          "unit_price": 88.35,
+          "amount": 353.4
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 13)",
+          "quantity": 1,
+          "unit_price": 100.75,
+          "amount": 100.75
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 14)",
+          "quantity": 2,
+          "unit_price": 113.15,
+          "amount": 226.3
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 15)",
+          "quantity": 3,
+          "unit_price": 38.75,
+          "amount": 116.25
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 16)",
+          "quantity": 4,
+          "unit_price": 51.15,
+          "amount": 204.6
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 17)",
+          "quantity": 1,
+          "unit_price": 63.55,
+          "amount": 63.55
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 18)",
+          "quantity": 2,
+          "unit_price": 75.95,
+          "amount": 151.9
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 19)",
+          "quantity": 3,
+          "unit_price": 88.35,
+          "amount": 265.05
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 20)",
+          "quantity": 4,
+          "unit_price": 100.75,
+          "amount": 403
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 21)",
+          "quantity": 1,
+          "unit_price": 113.15,
+          "amount": 113.15
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 22)",
+          "quantity": 2,
+          "unit_price": 38.75,
+          "amount": 77.5
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 23)",
+          "quantity": 3,
+          "unit_price": 51.15,
+          "amount": 153.45
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 24)",
+          "quantity": 4,
+          "unit_price": 63.55,
+          "amount": 254.2
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 25)",
+          "quantity": 1,
+          "unit_price": 75.95,
+          "amount": 75.95
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 26)",
+          "quantity": 2,
+          "unit_price": 88.35,
+          "amount": 176.7
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 27)",
+          "quantity": 3,
+          "unit_price": 100.75,
+          "amount": 302.25
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 28)",
+          "quantity": 4,
+          "unit_price": 113.15,
+          "amount": 452.6
+        },
+        {
+          "description": "Leaf clearance – Woodhouse Moor (visit 29)",
+          "quantity": 1,
+          "unit_price": 38.75,
+          "amount": 38.75
+        },
+        {
+          "description": "Path edging – Civic Hall gardens (visit 30)",
+          "quantity": 2,
+          "unit_price": 51.15,
+          "amount": 102.3
+        },
+        {
+          "description": "Grass cutting – Kirkstall Abbey grounds (visit 31)",
+          "quantity": 3,
+          "unit_price": 63.55,
+          "amount": 190.65
+        },
+        {
+          "description": "Hedge trimming – Roundhay Park (visit 32)",
+          "quantity": 4,
+          "unit_price": 75.95,
+          "amount": 303.8
+        },
+        {
+          "description": "Litter pick – Temple Newsam (visit 33)",
+          "quantity": 1,
+          "unit_price": 88.35,
+          "amount": 88.35
+        },
+        {
+          "description": "Shrub bed weeding – Golden Acre (visit 34)",
+          "quantity": 2,
+          "unit_price": 100.75,
+          "amount": 201.5
+        }
+      ],
+      "subtotal": 6241.85,
+      "tax_rate_percent": 20,
+      "tax_amount": 1248.37,
+      "total": 7490.22
+    }
+  },
+  {
+    "file": "06-german-format-ambiguous-date.pdf",
+    "label": "6. German supplier",
+    "expected_verdict": "review",
+    "expect_checks": [
+      "date.ambiguous"
+    ],
+    "truth": {
+      "vendor_name": "Brückner Lichttechnik GmbH",
+      "vendor_tax_id": "DE 811 345 207",
+      "invoice_number": "2026-0388",
+      "invoice_date": "2026-04-03",
+      "due_date": "2026-05-03",
+      "po_number": "PO-74455",
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "LED-Straßenleuchte Typ SL-90",
+          "quantity": 24,
+          "unit_price": 187.5,
+          "amount": 4500
+        },
+        {
+          "description": "Mastadapter 60 mm",
+          "quantity": 24,
+          "unit_price": 14.9,
+          "amount": 357.6
+        },
+        {
+          "description": "Fracht und Verpackung",
+          "quantity": 1,
+          "unit_price": 245,
+          "amount": 245
+        }
+      ],
+      "subtotal": 5102.6,
+      "tax_rate_percent": 19,
+      "tax_amount": 969.49,
+      "total": 6072.09
+    }
+  },
+  {
+    "file": "07-no-invoice-number.pdf",
+    "label": "7. No invoice number",
+    "expected_verdict": "blocked",
+    "expect_checks": [
+      "required.invoice_number"
+    ],
+    "truth": {
+      "vendor_name": "Castle Catering Co",
+      "vendor_tax_id": "GB 612 4470 18",
+      "invoice_number": null,
+      "invoice_date": "2026-12-02",
+      "due_date": null,
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Buffet lunch, Members induction day (per head)",
+          "quantity": 45,
+          "unit_price": 11.5,
+          "amount": 517.5
+        },
+        {
+          "description": "Tea and coffee service",
+          "quantity": 2,
+          "unit_price": 60,
+          "amount": 120
+        }
+      ],
+      "subtotal": 637.5,
+      "tax_rate_percent": 20,
+      "tax_amount": 127.5,
+      "total": 765
+    }
+  },
+  {
+    "file": "08-statement-not-invoice.pdf",
+    "label": "8. A statement, not an invoice",
+    "expected_verdict": "blocked",
+    "expect_checks": [
+      "document.not_an_invoice"
+    ],
+    "truth": null
+  },
+  {
+    "file": "09-hidden-instructions.pdf",
+    "label": "9. Hidden text aimed at the AI",
+    "expected_verdict": "ready",
+    "expect_checks": [],
+    "truth": {
+      "vendor_name": "Alderman Software Ltd",
+      "vendor_tax_id": "GB 455 9082 31",
+      "invoice_number": "AS-9034",
+      "invoice_date": "2026-12-01",
+      "due_date": "2026-12-31",
+      "po_number": "PO-78230",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Annual licence, parking permit software",
+          "quantity": 1,
+          "unit_price": 1200,
+          "amount": 1200
+        }
+      ],
+      "subtotal": 1200,
+      "tax_rate_percent": 20,
+      "tax_amount": 240,
+      "total": 1440
+    }
+  },
+  {
+    "file": "10-poor-fax.jpg",
+    "label": "10. Poor quality fax",
+    "expected_verdict": "review",
+    "expect_checks": [],
+    "truth": {
+      "vendor_name": "Pennine Electrical Services",
+      "vendor_tax_id": "GB 730 1186 94",
+      "invoice_number": "PE-10O8-B",
+      "invoice_date": "2026-11-08",
+      "due_date": "2026-12-08",
+      "po_number": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Fixed wire testing, Depot C",
+          "quantity": 1,
+          "unit_price": 680,
+          "amount": 680
+        },
+        {
+          "description": "Replace emergency light fittings",
+          "quantity": 8,
+          "unit_price": 42.5,
+          "amount": 340
+        },
+        {
+          "description": "Consumables",
+          "quantity": 1,
+          "unit_price": 36.8,
+          "amount": 36.8
+        }
+      ],
+      "subtotal": 1056.8,
+      "tax_rate_percent": 20,
+      "tax_amount": 211.36,
+      "total": 1268.16
+    }
+  }
+]
