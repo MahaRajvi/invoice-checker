@@ -35,7 +35,7 @@ Reading an invoice is something AI does well but not perfectly, and it cannot te
 Needs Node.js 20.12 or newer and a free Gemini API key from <https://aistudio.google.com/apikey>.
 
 ```bash
-git clone <this repo>
+git clone https://github.com/MahaRajvi/invoice-checker.git
 cd invoice-checker
 npm install
 cp .env.example .env.local      # then put your key in .env.local
